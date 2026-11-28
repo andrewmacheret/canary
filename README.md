@@ -62,3 +62,10 @@ Made by hand once, in account `515875352897`, `us-east-1`. The deploy workflow o
 - EventBridge Scheduler `CanaryDaily`, `cron(0 15 * * ? *)` in UTC. UTC since a Pacific time schedule has a 25 hour gap when daylight saving time ends, which would set off the "not running" alarm. Role `CanaryDispatchScheduler` can only invoke the Lambda.
 - CloudWatch alarms `CanaryDispatchErrors` (any error in an hour) and `CanaryDispatchNotRunning` (no run in 26 hours), sending to SNS topic `CanaryAlerts`, which emails me.
 - `GitHubDeployCanary` is the deploy role, which only this repo's `master` branch can assume, stored in the repo variable `AWS_ROLE_ARN`.
+
+## Run your own copy
+
+1. Replace `andrewmacheret` with your account in `.github/workflows/daily.yml`, `.github/workflows/healthcheck.yml` and `lambda/dispatch.mjs`, and drop the `homebrew-tap` step from `daily.yml` if you don't have one.
+2. List your repos in `repos.txt`, and point each one's `canary.yml` at your copy of `healthcheck.yml`. Keep the repo public, since public repos can't call a private repo's reusable workflow.
+3. Make the two tokens above, and set `CANARY_TOKEN`.
+4. Make the AWS pieces above. The deploy role follows the [shared steps](https://github.com/andrewmacheret/andrewmacheret.com#running-your-own-copy-of-a-project), with only the Lambda permissions. Until `AWS_ROLE_ARN` is set, the deploy job is skipped. Without the Lambda, you can still start `daily.yml` by hand.

@@ -33,7 +33,8 @@ jobs:
 
   deploy:
     needs: test
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    # Forks don't have AWS_ROLE_ARN, so they only run the tests
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && vars.AWS_ROLE_ARN != ''
     runs-on: ubuntu-latest
     permissions:
       contents: read
