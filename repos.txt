@@ -20,3 +20,4 @@ i5-client
 i5-server-lambdas
 i5-android
 i5-macos-menubar
+power-trip-escape-game
